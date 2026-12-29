@@ -1,0 +1,60 @@
+// Everything that changes between occasions lives here: date, hour, words, themes, tune.
+// `opens` is the wall-clock time in the recipient's own city.
+const THEMES = {
+  pomegranate: {
+    label: 'Pomegranate',
+    before: { bg: '#a3132f', ray: '#b31d3a', ink: '#ffefe0', pop: '#ffc02e' },
+    after: { bg: '#ffc02e', ray: '#ffcd55', ink: '#6e0a22', pop: '#d0183c' },
+    paper: '#fff7ec', fold: '#f6dcc4', liner: '#f58fa3', seal: '#ffc02e', sealInk: '#8c0f28',
+    bursts: ['#d81e43', '#f2600c', '#ffffff', '#f58fa3'],
+  },
+  clementine: {
+    label: 'Clementine',
+    before: { bg: '#f47a20', ray: '#f98d38', ink: '#43100a', pop: '#8f1230' },
+    after: { bg: '#ffb7c5', ray: '#ffc7d2', ink: '#74112f', pop: '#d8430a' },
+    paper: '#fff8ee', fold: '#fbdfc2', liner: '#ffd23f', seal: '#c4163f', sealInk: '#ffe3c9',
+    bursts: ['#e8540c', '#ffd23f', '#ffffff', '#c4163f'],
+  },
+  rose: {
+    label: 'Rose',
+    before: { bg: '#f9afbd', ray: '#fcbeca', ink: '#5c0b26', pop: '#c4163f' },
+    after: { bg: '#cf1b40', ray: '#db2b50', ink: '#fff1e8', pop: '#ffd23f' },
+    paper: '#fffaf3', fold: '#fbd9d5', liner: '#f2600c', seal: '#cf1b40', sealInk: '#ffe1dc',
+    bursts: ['#ffd23f', '#ff9db0', '#fff1e8', '#f2600c'],
+  },
+};
+
+export const OCCASIONS = {
+  'new-year-2027': {
+    id: 'new-year-2027',
+    opens: '2027-01-01T00:00',
+    themes: THEMES,
+    emblem: 'clock',
+    burst: 'petal',
+    tune: 'auld-lang-syne',
+    text: {
+      waiting: '{name}, something is waiting for you',
+      when: 'It opens at midnight, when the year turns',
+      shout: ['Happy', 'New', 'Year'],
+      greeting: 'Happy New Year, {name}',
+      preview: 'Something is waiting for you',
+      previewSub: 'It opens at midnight.',
+    },
+  },
+  'valentines-2027': {
+    id: 'valentines-2027',
+    opens: '2027-02-14T00:00',
+    themes: THEMES,
+    emblem: 'heart',
+    burst: 'heart',
+    tune: 'music-box',
+    text: {
+      waiting: '{name}, something is waiting for you',
+      when: 'It opens at midnight, on Valentine’s Day',
+      shout: ['Be', 'my', 'Valentine'],
+      greeting: 'Happy Valentine’s Day, {name}',
+      preview: 'Something is waiting for you',
+      previewSub: 'It opens at midnight.',
+    },
+  },
+};
