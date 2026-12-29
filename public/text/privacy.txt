@@ -1,0 +1,20 @@
+<main class="wrap legal"><h1>Privacy</h1>
+<p class="lead">We keep what a page needs, for as long as it needs it.</p>
+<section class="sheet">
+<h2>What you give us</h2>
+<p>When you make a page we store the two names, your message, your photos, the city you chose and the time the page opens. Photos are made smaller in your browser before they are sent. Location and camera data is removed.</p>
+<h2>Who can see a page</h2>
+<p>Anyone who has its link, once it has opened. Before that, the link shows only the recipient’s name and a countdown. Links cannot be guessed, and pages ask search engines not to list them. Anyone with your private edit link can read and change the page until it opens. We look at a page only when it is reported or when you ask us for help.</p>
+<h2>When it is deleted</h2>
+<p>The page and its photos are deleted 30 days after the page opens. Our hosting provider’s automatic database backups can hold the text for up to 30 days more. Photos you uploaded without finishing a page are deleted after about a day. To delete a page earlier, write to us with its link.</p>
+<h2>Payment</h2>
+<p>Gumroad sells the license keys and handles your payment. We never see your card. We send your key to Gumroad to check that it is valid, and we store a scrambled form of it so that it cannot be used twice.</p>
+<h2>Counting and safety</h2>
+<p>We count totals, such as how many people saw the front page. These counts are not linked to a person. To stop abuse we keep a scrambled form of your internet address for up to about two hours. Reports are kept for 90 days. We use no advertising, no analytics companies and no tracking cookies. While you are writing, your browser keeps your draft on your own device, and afterwards it keeps your page’s links there.</p>
+<h2>Who helps us run this</h2>
+<p>Cloudflare hosts the site and stores the pages. Like any host, it processes internet addresses to deliver them. Gumroad handles sales.</p>
+<h2>Photos of other people</h2>
+<p>Only use photos you have permission to use. If you find yourself on a page and did not agree to it, use <a href="/report">Report a page</a> and we will look at it.</p>
+<h2>Your rights</h2>
+<p>You can ask what we hold about you, or ask us to correct or delete it. {{{contact}}}</p>
+</section></main>

@@ -5,6 +5,7 @@ import { isZone, localToUtc, nextMidnight } from './time.js';
 import { Oops, clock, count, isId, json, limit, readJson, settings } from './util.js';
 import { cleanUp, loadPage, makeApi, pageApi } from './pages.js';
 import { adminApi } from './admin.js';
+import { LEGAL, foot, view } from './views.js';
 
 const NOJS = '<noscript><p class="noscript">Please turn on JavaScript to see this page.</p></noscript>';
 const art = (occ, theme) => ({ emblem: occ.emblem, burst: occ.burst, tune: occ.tune, bursts: theme.bursts });
@@ -65,7 +66,7 @@ async function route(req, env, ctx) {
   if (!get) throw new Oops(405, 'method', 'Unexpected request.');
 
   if (path === '/demo') return demo(req, url, occ, now);
-  if (path === '/') return Response.redirect(url.origin + '/demo', 302); // until the front page exists
+  if (path === '/' || Object.hasOwn(LEGAL, path)) return view(env, url, set, occ, first(occ), path);
   if (path.startsWith('/p/')) {
     const id = path.slice(3).replace(/\/$/, '');
     const { gone, page: p, left } = await loadPage(env, id, now);
@@ -77,8 +78,8 @@ async function route(req, env, ctx) {
   }
   const themes = Object.fromEntries(Object.entries(occ.themes).map(([k, t]) => [k, t]));
   const make = { themes, text: occ.text, art: { emblem: occ.emblem, burst: occ.burst, tune: occ.tune }, opens: occ.opens, buy: set.gumroad_url || '', price: set.price || '$9.99' };
-  if (path === '/create' || path === '/edit') return site(url, occ, { title: path === '/edit' ? 'Edit your page' : 'Make a page', script: '/create.js', body: '<main id="app" class="wrap"></main><div id="preview" hidden></div>' + NOJS, boot: { ...make, edit: path === '/edit' } });
-  if (path === '/report') return site(url, occ, { title: 'Report a page', script: '/report.js', body: '<main id="app" class="wrap narrow"></main>' + NOJS, boot: { page: isId(url.searchParams.get('page')) ? `${url.origin}/p/${url.searchParams.get('page')}` : '' } });
+  if (path === '/create' || path === '/edit') return site(url, occ, { title: path === '/edit' ? 'Edit your page' : 'Make a page', script: '/create.js', body: '<main id="app" class="wrap"></main><div id="preview" hidden></div>' + foot(set.contact_email) + NOJS, boot: { ...make, edit: path === '/edit' } });
+  if (path === '/report') return site(url, occ, { title: 'Report a page', script: '/report.js', body: '<main id="app" class="wrap narrow"></main>' + foot(set.contact_email) + NOJS, boot: { page: isId(url.searchParams.get('page')) ? `${url.origin}/p/${url.searchParams.get('page')}` : '' } });
   if (path === '/admin') return site(url, occ, { title: 'Admin', script: '/admin.js', body: '<main id="app" class="wrap"></main>', boot: {} });
   return sorry(url, occ, 404, 'Nothing here', 'Check the link and try again.');
 }

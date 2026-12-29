@@ -32,6 +32,7 @@ export const OCCASIONS = {
     emblem: 'clock',
     burst: 'petal',
     tune: 'auld-lang-syne',
+    shots: true,
     text: {
       waiting: '{name}, something is waiting for you',
       when: 'It opens at midnight, when the year turns',
@@ -39,6 +40,9 @@ export const OCCASIONS = {
       greeting: 'Happy New Year, {name}',
       preview: 'Something is waiting for you',
       previewSub: 'It opens at midnight.',
+      homeTitle: 'Send a page that opens at midnight',
+      homeLead: 'Write to someone you love, add your photos, and send them a sealed link. It opens when the new year reaches their city.',
+      step2: 'The new year reaches their city, the sky fills with fireworks and the seal breaks.',
     },
   },
   'valentines-2027': {
@@ -48,6 +52,7 @@ export const OCCASIONS = {
     emblem: 'heart',
     burst: 'heart',
     tune: 'music-box',
+    shots: true,
     text: {
       waiting: '{name}, something is waiting for you',
       when: 'It opens at midnight, on Valentine’s Day',
@@ -55,6 +60,9 @@ export const OCCASIONS = {
       greeting: 'Happy Valentine’s Day, {name}',
       preview: 'Something is waiting for you',
       previewSub: 'It opens at midnight.',
+      homeTitle: 'Be the first to say it on Valentine’s Day',
+      homeLead: 'Write to someone you love, add your photos, and send them a sealed link. It opens at midnight in their city, as Valentine’s Day begins.',
+      step2: 'Valentine’s Day begins in their city, the sky fills with hearts and the seal breaks.',
     },
   },
 };

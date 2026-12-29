@@ -7,8 +7,8 @@ Konuşma dili Türkçe, sitedeki yazılar İngilizce.
 
 1. [x] `/demo` ve açılış anı → test adresinde link → **onay bekle** (29 Aralık 21:00 Kahire)
 2. [x] D1 + KV, saat dilimi, gizlilik kapısı, `/p/<kod>`
-3. [~] `/create`, düzenleme linki, Gumroad doğrulama, yönetim sayfası (30 Aralık 16:00)
-4. [ ] `/`, gizlilik, şartlar, iade, Report, ölçüm
+3. [x] `/create`, düzenleme linki, Gumroad doğrulama, yönetim sayfası (30 Aralık 16:00)
+4. [~] `/`, gizlilik, şartlar, iade, Report, ölçüm
 5. [ ] Testler ve sonuç raporu, gerçek telefonda deneme → **onay** → canlı (30 Aralık akşamı)
 
 Süre yetmezse süslemeden kısılır. Gizlilik, doğru saat ve ödeme anahtarından kısılmaz.

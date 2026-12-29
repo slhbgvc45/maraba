@@ -1,6 +1,6 @@
 # Test sonuçları (29 Aralık 2026)
 
-`npm run dev` + `node test/mock-gumroad.mjs`, sonra `npm test`: 11/11 geçti.
+`npm run dev` + `node test/mock-gumroad.mjs`, sonra `npm test`: 12/12 geçti.
 
 | Konu | Sonuç |
 |---|---|
@@ -14,6 +14,7 @@
 | Düzenleme linki | Açılışa kadar çalışıyor, sonra kapanıyor |
 | 30 gün sonra silme, sayfa kapatma, bildirim | Çalışıyor |
 | Sevgililer Günü'ne yönetimden geçiş | Kod değişmeden çalıştı |
+| Tanıtım, gizlilik, şartlar, iade sayfaları; satın alma linki ayardan geliyor | Çalışıyor |
 | Canlı test adresinde uçtan uca (gerçek D1 ve KV) | Çalıştı |
 
 ## Denenmedi

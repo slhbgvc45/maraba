@@ -158,3 +158,20 @@ test('occasion can be switched from admin without code', async () => {
   assert.equal((await call('POST', '/api/admin/settings', { custom_occasion: '{"id":"x","opens":"soon"}' })).s, 400);
   await setClock();
 });
+test('front and legal pages: settings show up, escaped; no buy link until there is a product', async () => {
+  const h = await call('GET', '/');
+  assert.equal(h.s, 200);
+  assert.match(h.text, /data-ev="buy_click" href="https:\/\/example\.gumroad\.com\/l\/test"/);
+  assert.ok(!/\{\{/.test(h.text));
+  for (const p of ['/privacy', '/terms', '/refunds']) { const r = await call('GET', p); assert.equal(r.s, 200); assert.match(r.text, /mailto:hello@example\.com/); assert.ok(!/\{\{/.test(r.text)); }
+  await call('POST', '/api/admin/settings', { gumroad_url: '', occasion: 'valentines-2027' });
+  const v = (await call('GET', '/')).text;
+  assert.match(v, /On sale soon/); assert.ok(!v.includes('buy_click')); assert.match(v, /shots\/valentines-2027-1/);
+  assert.equal((await call('POST', '/api/admin/settings', { gumroad_url: 'javascript:alert(1)' })).s, 400);
+  await call('POST', '/api/admin/settings', { gumroad_url: 'https://example.gumroad.com/l/test', occasion: 'new-year-2027' });
+  const before = (await call('GET', '/api/admin/state')).d.events.find((e) => e.name === 'buy_click')?.n || 0;
+  await call('POST', '/api/e', { e: 'buy_click' }); await call('POST', '/api/e', { e: 'made_up' });
+  await new Promise((r) => setTimeout(r, 200));
+  const ev = (await call('GET', '/api/admin/state')).d.events;
+  assert.equal(ev.find((e) => e.name === 'buy_click').n, before + 1); assert.ok(!ev.some((e) => e.name === 'made_up'));
+});

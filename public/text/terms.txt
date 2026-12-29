@@ -1,0 +1,16 @@
+<main class="wrap legal"><h1>Terms</h1>
+<p class="lead">The short version: be kind, use your own photos, and one key makes one page.</p>
+<section class="sheet">
+<h2>What you get</h2>
+<p>One license key makes one page for one person. You choose the words, the photos, the city and the look. The page opens at the time shown when you confirm it, stays online for 30 days, and is then deleted.</p>
+<h2>What you are responsible for</h2>
+<p>You must be at least 18, or have a parent or guardian buy for you. Check the name, the city and the opening time before you confirm. Keep your private edit link safe, because anyone who has it can read and change your page, and we cannot recover it.</p>
+<h2>What is not allowed</h2>
+<p>Do not use photos without permission. Do not use a page to threaten, harass, deceive or impersonate anyone, to share sexual content, or for anything illegal. We may close a page that breaks these rules, without a refund.</p>
+<h2>Your words and photos</h2>
+<p>They stay yours. You allow us to store them and show them on your page, and nothing else.</p>
+<h2>If something goes wrong</h2>
+<p>We work to have every page open on time, but no online service can promise to be available every second. If your page does not open because of a fault on our side, you can have your money back. As far as the law allows, that refund is the most we owe you. Nothing here takes away rights that consumer law gives you.</p>
+<h2>Questions</h2>
+<p>{{{contact}}} See also <a href="/refunds">Refunds</a> and <a href="/privacy">Privacy</a>.</p>
+</section></main>

@@ -41,6 +41,18 @@ const FRUIT = `<svg viewBox="0 0 260 200"><g>
 <path d="M98 92l-10-30 18 10 13-20 12 20 19-9-11 30c-12 7-28 7-41-1z" fill="var(--fruit)"/><path d="M98 92c13 8 29 8 41 1l4-11c-15 7-34 7-49 0z" fill="#000" opacity=".16"/>
 <path d="M72 128c8-18 22-28 36-30" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".45"/></g></svg>`;
 
+export function envelope(emblem) {
+  const env = el('div', 'env',
+    svg('e-back', '<svg viewBox="0 0 360 240"><rect width="360" height="240" rx="10" fill="var(--fold)"/><path d="M10 8h340L180 142z" fill="#000" opacity=".1"/></svg>'),
+    el('div', 'e-card', el('i'), el('i'), el('i')),
+    svg('e-front', '<svg viewBox="0 0 360 240"><path d="M0 8 150 128 0 238z" fill="var(--paper)"/><path d="M360 8 210 128l150 110z" fill="var(--paper)"/><path d="M0 8 150 128 0 238z M360 8 210 128l150 110z" fill="#7a1b00" opacity=".07"/><path d="M4 240 166 112q14-10 28 0l162 128z" fill="#7a1b00" opacity=".16" transform="translate(0 -4)"/><path d="M0 234q0 6 8 6h344q8 0 8-6L194 116q-14-10-28 0z" fill="var(--paper)"/></svg>'),
+    el('div', 'e-flap',
+      svg('f-out', '<svg viewBox="0 0 360 160"><path d="M2 12 166 150q14 10 28 0L358 12z" fill="#7a1b00" opacity=".2"/><path d="M0 8q0-8 10-8h340q10 0 10 8L194 141q-14 10-28 0z" fill="var(--paper)"/></svg>'),
+      svg('f-in', '<svg viewBox="0 0 360 160"><path d="M0 8q0-8 10-8h340q10 0 10 8L194 141q-14 10-28 0z" fill="var(--paper)"/><path d="M28 8h304L190 126q-10 7-20 0z" fill="var(--liner)"/><path d="M80 8l100 80L280 8h-34l-66 52L114 8z" fill="#fff" opacity=".35"/></svg>')),
+    svg('e-seal', `<div class="half l">${sealSvg(emblem)}</div><div class="half r">${sealSvg(emblem)}</div>`));
+  return el('div', 'env-box', svg('fruit a', FRUIT), svg('fruit b', FRUIT), env);
+}
+
 export function mountReveal(root, o) {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const T = o.text;
@@ -64,15 +76,7 @@ export function mountReveal(root, o) {
   const wait = el('section', 'wait', o.demo ? el('p', 'tag', o.tag || 'Sample') : null, h1, clock, when);
 
   const emblem = o.art.emblem;
-  const env = el('div', 'env',
-    svg('e-back', '<svg viewBox="0 0 360 240"><rect width="360" height="240" rx="10" fill="var(--fold)"/><path d="M10 8h340L180 142z" fill="#000" opacity=".1"/></svg>'),
-    el('div', 'e-card', el('i'), el('i'), el('i')),
-    svg('e-front', '<svg viewBox="0 0 360 240"><path d="M0 8 150 128 0 238z" fill="var(--paper)"/><path d="M360 8 210 128l150 110z" fill="var(--paper)"/><path d="M0 8 150 128 0 238z M360 8 210 128l150 110z" fill="#7a1b00" opacity=".07"/><path d="M4 240 166 112q14-10 28 0l162 128z" fill="#7a1b00" opacity=".16" transform="translate(0 -4)"/><path d="M0 234q0 6 8 6h344q8 0 8-6L194 116q-14-10-28 0z" fill="var(--paper)"/></svg>'),
-    el('div', 'e-flap',
-      svg('f-out', '<svg viewBox="0 0 360 160"><path d="M2 12 166 150q14 10 28 0L358 12z" fill="#7a1b00" opacity=".2"/><path d="M0 8q0-8 10-8h340q10 0 10 8L194 141q-14 10-28 0z" fill="var(--paper)"/></svg>'),
-      svg('f-in', '<svg viewBox="0 0 360 160"><path d="M0 8q0-8 10-8h340q10 0 10 8L194 141q-14 10-28 0z" fill="var(--paper)"/><path d="M28 8h304L190 126q-10 7-20 0z" fill="var(--liner)"/><path d="M80 8l100 80L280 8h-34l-66 52L114 8z" fill="#fff" opacity=".35"/></svg>')),
-    svg('e-seal', `<div class="half l">${sealSvg(emblem)}</div><div class="half r">${sealSvg(emblem)}</div>`));
-  const envBox = el('div', 'env-box', svg('fruit a', FRUIT), svg('fruit b', FRUIT), env);
+  const envBox = envelope(emblem);
   const ten = el('div', 'ten');
   ten.setAttribute('aria-hidden', 'true');
   const shout = el('div', 'shout');

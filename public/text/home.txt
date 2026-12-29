@@ -1,0 +1,32 @@
+<main class="home">
+<section class="hero">
+<div class="hero-in">
+<h1>{{homeTitle}}</h1>
+<p class="lead">{{homeLead}}</p>
+<div class="btns">{{{buy}}}<a class="btn ghost" href="/demo">See a demo</a></div>
+<p class="have">Already have a license key? <a href="/create">Make your page</a></p>
+</div>
+<a class="hero-art" id="art" href="/demo" aria-label="See a demo"></a>
+</section>
+<section class="how" aria-label="How it works">
+<h2>{{howTitle}}</h2>
+<ol class="steps">
+<li>{{{shot1}}}<h3>First, a sealed envelope</h3><p>{{step1}}</p></li>
+<li>{{{shot2}}}<h3>At 00:00, it bursts open</h3><p>{{step2}}</p></li>
+<li>{{{shot3}}}<h3>Then, you</h3><p>Your photos come out one by one, and then your message. They can play it again whenever they like.</p></li>
+</ol>
+</section>
+<section class="faq">
+<h2>Before you buy</h2>
+<div class="qa">
+<div><h3>Can they peek before midnight?</h3><p>No. Your message and photos are not sent to their phone until the page opens. Our server decides when that is, so changing the clock on a phone does nothing.</p></div>
+<div><h3>What if we live in different time zones, or they are asleep?</h3><p>You pick their city, and the page opens at midnight there. If they miss the moment, the envelope waits, sealed, until they tap it.</p></div>
+<div><h3>Can I change it, and how long does it stay?</h3><p>You get a private link to edit the page until it opens. It stays online for 30 days after that, then the page and its photos are deleted.</p></div>
+</div>
+</section>
+<section class="last">
+<h2>{{lastTitle}}</h2>
+<div class="btns">{{{buy}}}</div>
+<p>{{payNote}}</p>
+</section>
+</main>

@@ -151,7 +151,8 @@ function formStep() {
     el('div', { className: 'field combo' }, el('label', { htmlFor: 'city' }, 'Which city will they be in at midnight?'), city, opts, timeBox),
     el('fieldset', { className: 'field' }, el('legend', {}, 'The look'), looks),
     el('div', { className: 'check' }, perm, el('label', { htmlFor: 'perm' }, 'I have permission to use these photos')),
-    err, el('button', { className: 'btn', type: 'submit' }, 'See the preview'));
+    err, el('button', { className: 'btn', type: 'submit' }, 'See the preview'),
+    el('p', { className: 'hint' }, 'By making a page you agree to the ', el('a', { href: '/terms', target: '_blank' }, 'terms'), '. Read how we handle your words and photos in ', el('a', { href: '/privacy', target: '_blank' }, 'privacy'), '.'));
   city.id = 'city';
   form.onsubmit = (e) => {
     e.preventDefault();

@@ -5,7 +5,7 @@ const vars = (o) => Object.entries(o).map(([k, v]) => `--${k}:${v}`).join(';');
 export const themeCss = (t) => `:root{${vars(t.before)};--flood:${t.after.bg};--paper:${t.paper};--fold:${t.fold};--liner:${t.liner};--seal:${t.seal};--sealInk:${t.sealInk}}` +
   `:root.lit{${vars(t.after)}}`;
 
-export function page({ title, theme, css = [], script, boot, body = '', og, origin }) {
+export function page({ title, theme, css = [], script, boot, body = '', og, origin, description, index }) {
   const nonce = crypto.randomUUID().replaceAll('-', '');
   const html = `<!doctype html>
 <html lang="en">
@@ -13,7 +13,7 @@ export function page({ title, theme, css = [], script, boot, body = '', og, orig
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+${index ? '' : '<meta name="robots" content="noindex,nofollow,noarchive">'}${description ? `<meta name="description" content="${esc(description)}">` : ''}
 <meta name="theme-color" content="${theme.before.bg}">
 ${og ? `<meta property="og:title" content="${esc(og.title)}">
 <meta property="og:description" content="${esc(og.description)}">
@@ -37,7 +37,7 @@ ${script ? `<script type="module" src="${script}"></script>` : ''}
     headers: {
       'content-type': 'text/html; charset=utf-8',
       'cache-control': 'no-store',
-      'x-robots-tag': 'noindex, nofollow, noarchive',
+      ...(index ? {} : { 'x-robots-tag': 'noindex, nofollow, noarchive' }),
       'referrer-policy': 'no-referrer',
       'x-content-type-options': 'nosniff',
       'x-frame-options': 'DENY',
