@@ -1,1 +1,1 @@
-{"name":"opens-at-midnight","private":true,"type":"module","scripts":{"dev":"wrangler dev","test":"node --test test/"},"devDependencies":{"@fontsource-variable/figtree":"^6.0.0","@fontsource/caprasimo":"^6.0.0","wrangler":"^4.177.0"}}
+{"name":"opens-at-midnight","private":true,"type":"module","scripts":{"dev":"wrangler dev","test":"node --test test/*.test.mjs"},"devDependencies":{"@fontsource-variable/figtree":"^6.0.0","@fontsource/caprasimo":"^6.0.0","wrangler":"^4.177.0"}}

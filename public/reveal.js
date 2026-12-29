@@ -43,7 +43,9 @@ const FRUIT = `<svg viewBox="0 0 260 200"><g>
 
 export function mountReveal(root, o) {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const T = o.text, html = document.documentElement;
+  const T = o.text;
+  const lit = o.onLit || ((on) => document.documentElement.classList.toggle('lit', on));
+  const top = () => (o.scroller || window).scrollTo(0, 0);
   let sound = null, wantMusic = !!o.demo, touched = false, run = 0, content = null, skipWait = null, ticker = 0;
   let deadline = performance.now() + o.remainingMs, lastLeft = null, opening = false;
 
@@ -59,7 +61,7 @@ export function mountReveal(root, o) {
   const h1 = el('h1', '', fill(T.waiting, o.name));
   h1.dir = 'auto';
   const actions = el('div', 'actions');
-  const wait = el('section', 'wait', o.demo ? el('p', 'tag', 'Sample') : null, h1, clock, when);
+  const wait = el('section', 'wait', o.demo ? el('p', 'tag', o.tag || 'Sample') : null, h1, clock, when);
 
   const emblem = o.art.emblem;
   const env = el('div', 'env',
@@ -140,8 +142,9 @@ export function mountReveal(root, o) {
       if (typeof left === 'number') { deadline = performance.now() + left; if (left > 10500 && root.dataset.stage === 'count') setStage('wait'); tick(); }
     } catch { /* keep counting, the server still decides at the end */ }
   }
+  let beat = 0;
   if (o.sync) {
-    setInterval(resync, 5 * 60e3);
+    beat = setInterval(resync, 5 * 60e3);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) resync(); });
   }
   async function arrive() {
@@ -177,7 +180,7 @@ export function mountReveal(root, o) {
     preload();
     live.textContent = fill(T.greeting, o.name);
     if (still) return calm(me);
-    scrollTo(0, 0);
+    top();
     setStage('boom');
     fx.clear();
     flood.className = 'flood go';
@@ -198,7 +201,7 @@ export function mountReveal(root, o) {
       return s;
     }));
     await pause(620); if (!alive()) return;
-    html.classList.add('lit');
+    lit(true);
     flood.className = 'flood';
     fx.auto(1.9, [0.04, 0.96, 0.05, 0.95]);
     await pause(3700); if (!alive()) return;
@@ -223,7 +226,7 @@ export function mountReveal(root, o) {
     toLetter(me);
   }
   function calm(me) { // reduced motion: same story, no movement
-    html.classList.add('lit');
+    lit(true);
     if (wantMusic) startMusic();
     fx.drawStill();
     toLetter(me);
@@ -256,11 +259,11 @@ export function mountReveal(root, o) {
     letter.replaceChildren(greet, el('div', 'sheet', body, from), wall, again);
     show.replaceChildren();
     setStage('letter');
-    scrollTo(0, 0);
+    top();
     if (!still) { fx.auto(0.55, [0.02, 0.98, 0.02, 0.25]); setTimeout(() => { if (me === run) fx.auto(0); }, 7000); }
     o.onOpened?.();
   }
-  function reset() { html.classList.remove('lit'); fx.clear(); void root.offsetWidth; }
+  function reset() { lit(false); fx.clear(); void root.offsetWidth; }
 
   stage.addEventListener('click', (e) => { if (root.dataset.stage === 'photos' && !e.target.closest('button')) skipWait?.(); });
 
@@ -290,5 +293,5 @@ export function mountReveal(root, o) {
     root.classList.add('ready');
     setStage('wait');
   } else { setStage('wait'); tick(); }
-  return { destroy() { run++; clearTimeout(ticker); sound?.stop(); fx.destroy(); html.classList.remove('lit'); root.replaceChildren(); } };
+  return { destroy() { run++; clearTimeout(ticker); clearInterval(beat); sound?.stop(); skipWait?.(); fx.destroy(); lit(false); root.replaceChildren(); } };
 }

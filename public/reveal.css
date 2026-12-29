@@ -2,6 +2,7 @@
 @font-face{font-family:Caprasimo;src:url(/fonts/caprasimo-latin-400-normal.woff2) format('woff2');font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:Figtree;src:url(/fonts/figtree-latin-ext-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap;unicode-range:U+100-2BA,U+2BD-2C5,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0}
 @font-face{font-family:Figtree;src:url(/fonts/figtree-latin-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Caprasimo;src:url(/fonts/caprasimo-more-400-normal.woff2) format('woff2');font-display:swap;unicode-range:U+100-130,U+132-151,U+154-15F,U+162-177,U+179-17E,U+218-21B}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
 body{margin:0;color:var(--ink);font:500 17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -55,6 +56,7 @@ h1{font:400 clamp(33px,9.6vw,54px)/1.06 Caprasimo,Georgia,serif;text-wrap:balanc
 .fruit svg{display:block;width:100%;overflow:visible}
 .fruit.a{left:-9%;z-index:1;transform:rotate(-12deg)}
 .fruit.b{right:-10%;z-index:-1;top:0;bottom:auto;--fruit:var(--liner);transform:scaleX(-1) rotate(-8deg) scale(.82)}
+.ready[data-stage=wait] .music{display:none}
 .ready .env{animation:nudge 2.6s ease-in-out infinite}
 @keyframes nudge{0%,72%,100%{transform:rotate(-3deg)}78%{transform:rotate(-6deg) scale(1.03)}84%{transform:rotate(1deg) scale(1.03)}90%{transform:rotate(-4deg) scale(1.02)}}
 

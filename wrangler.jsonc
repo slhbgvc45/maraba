@@ -4,5 +4,9 @@
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
-  "assets": { "directory": "./public", "binding": "ASSETS" }
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "d1_databases": [{ "binding": "DB", "database_name": "opens-at-midnight-test", "database_id": "c36800a0-b52a-48b7-a2db-9b5d774d8a34" }],
+  "kv_namespaces": [{ "binding": "PHOTOS", "id": "f8bb5428cf0f44169e9744f94958c128" }],
+  "triggers": { "crons": ["17 * * * *"] }
+  // Secret, never in this file: ADMIN_KEY. Test environment only: TEST_CLOCK=on, GUMROAD_API.
 }

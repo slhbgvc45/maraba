@@ -58,3 +58,34 @@ export const OCCASIONS = {
     },
   },
 };
+
+// A new occasion can be added from the admin page as JSON. It starts from the current one and
+// replaces only what it names, for example {"id":"easter","opens":"2027-03-28T00:00","text":{...}}.
+const BASE = 'new-year-2027';
+const HEX = /^#[0-9a-f]{6}$/i;
+const build = (o) => {
+  const b = OCCASIONS[BASE];
+  return { ...b, ...o, text: { ...b.text, ...o.text }, themes: o.themes || b.themes };
+};
+export function checkOccasion(s) { // returns what is wrong, or ''
+  let o;
+  try { o = JSON.parse(s); } catch { return 'this is not valid JSON.'; }
+  if (!o || typeof o !== 'object') return 'this is not valid JSON.';
+  if (!/^[\w-]{1,40}$/.test(o.id || '')) return 'id is missing.';
+  if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(o.opens || '') || Number.isNaN(Date.parse(o.opens + ':00Z'))) return 'opens must look like 2027-02-14T00:00.';
+  const f = build(o);
+  if (Object.entries(f.text).some(([k, v]) => k === 'shout' ? !Array.isArray(v) || !v.length || v.length > 4 || v.some((x) => typeof x !== 'string') : typeof v !== 'string')) return 'text values must be plain text.';
+  const t = Object.values(f.themes);
+  if (!t.length) return 'at least one theme is needed.';
+  for (const x of t) {
+    const c = [x.before?.bg, x.before?.ray, x.before?.ink, x.before?.pop, x.after?.bg, x.after?.ray, x.after?.ink, x.after?.pop, x.paper, x.fold, x.liner, x.seal, x.sealInk, ...(x.bursts || ['?'])];
+    if (!x.label || c.some((v) => !HEX.test(v || ''))) return 'every theme needs a label and #rrggbb colours.';
+  }
+  return '';
+}
+export function allOccasions(set) {
+  if (!set.custom_occasion || checkOccasion(set.custom_occasion)) return OCCASIONS;
+  const o = build(JSON.parse(set.custom_occasion));
+  return { ...OCCASIONS, [o.id]: o };
+}
+export const activeOccasion = (set, all) => all[set.occasion] || all[BASE];
