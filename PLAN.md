@@ -5,9 +5,9 @@ Konuşma dili Türkçe, sitedeki yazılar İngilizce.
 
 ## Adımlar
 
-1. [~] `/demo` ve açılış anı → test adresinde link → **onay bekle** (29 Aralık 21:00 Kahire)
-2. [ ] D1 + KV, saat dilimi, gizlilik kapısı, `/p/<kod>`
-3. [ ] `/create`, düzenleme linki, Gumroad doğrulama, yönetim sayfası (30 Aralık 16:00)
+1. [x] `/demo` ve açılış anı → test adresinde link → **onay bekle** (29 Aralık 21:00 Kahire)
+2. [x] D1 + KV, saat dilimi, gizlilik kapısı, `/p/<kod>`
+3. [~] `/create`, düzenleme linki, Gumroad doğrulama, yönetim sayfası (30 Aralık 16:00)
 4. [ ] `/`, gizlilik, şartlar, iade, Report, ölçüm
 5. [ ] Testler ve sonuç raporu, gerçek telefonda deneme → **onay** → canlı (30 Aralık akşamı)
 
