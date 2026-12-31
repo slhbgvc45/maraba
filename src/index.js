@@ -5,7 +5,7 @@ import { isZone, localToUtc, nextMidnight } from './time.js';
 import { Oops, clock, count, isId, json, limit, readJson, settings } from './util.js';
 import { cleanUp, loadPage, makeApi, pageApi } from './pages.js';
 import { adminApi } from './admin.js';
-import { LEGAL, foot, view } from './views.js';
+import { LEGAL, foot, sale, view } from './views.js';
 
 const NOJS = '<noscript><p class="noscript">Please turn on JavaScript to see this page.</p></noscript>';
 const art = (occ, theme) => ({ emblem: occ.emblem, burst: occ.burst, tune: occ.tune, bursts: theme.bursts });
@@ -77,9 +77,9 @@ async function route(req, env, ctx) {
     return shell(url, o, theme, { boot: { name: p.name, open: left <= 0, remainingMs: Math.max(0, left), contentUrl: `/api/p/${p.id}/content`, timeUrl: `/api/p/${p.id}/time`, links: { make: '/', report: '/report?page=' + p.id } } });
   }
   const themes = Object.fromEntries(Object.entries(occ.themes).map(([k, t]) => [k, t]));
-  const make = { themes, text: occ.text, art: { emblem: occ.emblem, burst: occ.burst, tune: occ.tune }, opens: occ.opens, buy: set.gumroad_url || '', price: set.price || '$9.99' };
-  if (path === '/create' || path === '/edit') return site(url, occ, { title: path === '/edit' ? 'Edit your page' : 'Make a page', script: '/create.js', body: '<main id="app" class="wrap"></main><div id="preview" hidden></div>' + foot(set.contact_email) + NOJS, boot: { ...make, edit: path === '/edit' } });
-  if (path === '/report') return site(url, occ, { title: 'Report a page', script: '/report.js', body: '<main id="app" class="wrap narrow"></main>' + foot(set.contact_email) + NOJS, boot: { page: isId(url.searchParams.get('page')) ? `${url.origin}/p/${url.searchParams.get('page')}` : '' } });
+  const make = { themes, text: occ.text, art: { emblem: occ.emblem, burst: occ.burst, tune: occ.tune }, opens: occ.opens, buy: sale(set).buy, gum: !!set.gumroad_url, price: set.price || '$9.99' };
+  if (path === '/create' || path === '/edit') return site(url, occ, { title: path === '/edit' ? 'Edit your page' : 'Make a page', script: '/create.js', body: '<main id="app" class="wrap"></main><div id="preview" hidden></div>' + foot(sale(set).to) + NOJS, boot: { ...make, edit: path === '/edit' } });
+  if (path === '/report') return site(url, occ, { title: 'Report a page', script: '/report.js', body: '<main id="app" class="wrap narrow"></main>' + foot(sale(set).to) + NOJS, boot: { page: isId(url.searchParams.get('page')) ? `${url.origin}/p/${url.searchParams.get('page')}` : '' } });
   if (path === '/admin') return site(url, occ, { title: 'Admin', script: '/admin.js', body: '<main id="app" class="wrap"></main>', boot: {} });
   return sorry(url, occ, 404, 'Nothing here', 'Check the link and try again.');
 }

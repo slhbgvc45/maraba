@@ -4,7 +4,7 @@
 <h1>{{homeTitle}}</h1>
 <p class="lead">{{homeLead}}</p>
 <div class="btns">{{{buy}}}<a class="btn ghost" href="/demo">See a demo</a></div>
-<p class="have">Already have a license key? <a href="/create">Make your page</a></p>
+<p class="have">Already have a {{key}}? <a href="/create">Make your page</a></p>
 </div>
 <a class="hero-art" id="art" href="/demo" aria-label="See a demo"></a>
 </section>

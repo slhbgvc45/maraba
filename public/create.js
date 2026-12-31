@@ -46,7 +46,7 @@ function keyStep(note) {
   const err = alertBox();
   const input = el('input', { type: 'text', autocomplete: 'off', autocapitalize: 'characters', spellcheck: false, required: true, maxLength: 80, value: state.key });
   const go = el('button', { className: 'btn', type: 'submit' }, 'Continue');
-  const form = el('form', { className: 'sheet', noValidate: true }, field('key', 'License key', input, 'It is on your Gumroad receipt. One key makes one page.'), err, go,
+  const form = el('form', { className: 'sheet', noValidate: true }, field('key', boot.gum ? 'License key' : 'Your code', input, boot.gum ? 'It is on your Gumroad receipt. One key makes one page.' : 'It starts with MID. One code makes one page.'), err, go,
     boot.buy ? el('p', { className: 'hint' }, 'No key yet? ', el('a', { href: boot.buy, rel: 'noopener', 'data-ev': 'buy_click' }, `Get yours, ${boot.price}`)) : null);
   form.onsubmit = async (e) => {
     e.preventDefault();

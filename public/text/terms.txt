@@ -1,8 +1,8 @@
 <main class="wrap legal"><h1>Terms</h1>
-<p class="lead">The short version: be kind, use your own photos, and one key makes one page.</p>
+<p class="lead">The short version: be kind, use your own photos, and one {{key}} makes one page.</p>
 <section class="sheet">
 <h2>What you get</h2>
-<p>One license key makes one page for one person. You choose the words, the photos, the city and the look. The page opens at the time shown when you confirm it, stays online for 30 days, and is then deleted.</p>
+<p>One {{key}} makes one page for one person. You choose the words, the photos, the city and the look. The page opens at the time shown when you confirm it, stays online for 30 days, and is then deleted.</p>
 <h2>What you are responsible for</h2>
 <p>You must be at least 18, or have a parent or guardian buy for you. Check the name, the city and the opening time before you confirm. Keep your private edit link safe, because anyone who has it can read and change your page, and we cannot recover it.</p>
 <h2>What is not allowed</h2>

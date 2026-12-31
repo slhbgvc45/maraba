@@ -2,10 +2,10 @@
 <p class="lead">If you have not made your page yet, you can change your mind.</p>
 <section class="sheet">
 <h2>You can have a full refund if</h2>
-<ul><li>you have not used your key, and you ask within 14 days of buying it</li><li>your page did not open, or did not show your message and photos, because of a fault on our side</li></ul>
+<ul><li>you have not used your {{key}}, and you ask within 14 days of buying it</li><li>your page did not open, or did not show your message and photos, because of a fault on our side</li></ul>
 <h2>We cannot refund</h2>
-<p>A key that has already made a page, because the page is made for you and ready at once. If you made a mistake, use your private edit link to fix it before it opens.</p>
+<p>A {{key}} that has already made a page, because the page is made for you and ready at once. If you made a mistake, use your private edit link to fix it before it opens.</p>
 <h2>How to ask</h2>
-<p>Write to us with the email address you used on Gumroad. {{{contact}}} Refunds go back through Gumroad to the way you paid. A refunded key can no longer make a page.</p>
+<p>{{refundAsk}} {{{contact}}} {{refundWay}}</p>
 <p>These rules do not take away rights that consumer law gives you.</p>
 </section></main>

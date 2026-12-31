@@ -12,8 +12,8 @@ const used = (env, hash) => env.DB.prepare('SELECT page_id FROM used_keys WHERE 
 // Throws a readable Oops unless this key may make a page. Returns its hash.
 export async function checkKey(env, set, raw, { skipUsed } = {}) {
   const key = typeof raw === 'string' ? raw.trim().toUpperCase() : '';
-  if (!key) throw new Oops(400, 'key', 'Enter the license key from your Gumroad receipt.');
-  if (!/^[A-Z0-9-]{8,80}$/.test(key)) throw new Oops(400, 'key', 'That does not look like a license key. Copy it exactly as it appears on your Gumroad receipt.');
+  if (!key) throw new Oops(400, 'key', set.gumroad_product_id ? 'Enter the license key from your Gumroad receipt.' : 'Enter the code we sent you.');
+  if (!/^[A-Z0-9-]{8,80}$/.test(key)) throw new Oops(400, 'key', set.gumroad_product_id ? 'That does not look like a license key. Copy it exactly as it appears on your Gumroad receipt.' : 'That does not look like a code. Copy all of it, including MID.');
   const hash = await hashKey(key);
   if (!skipUsed && await used(env, hash)) throw new Oops(409, 'used', 'This key has already made its page. One key makes one page. To change that page, use your private edit link.');
 
@@ -21,7 +21,7 @@ export async function checkKey(env, set, raw, { skipUsed } = {}) {
     if (!await env.DB.prepare('SELECT 1 AS y FROM codes WHERE hash = ?').bind(hash).first()) throw new Oops(404, 'key', 'We could not find this code. Check for a missing letter or number.');
     return hash;
   }
-  if (!set.gumroad_product_id) throw new Oops(503, 'closed', 'License keys are not being accepted yet. Please try again later.');
+  if (!set.gumroad_product_id) throw new Oops(404, 'key', 'We could not find this code. Copy all of it, including MID.');
   let r, d;
   try {
     // Documented at gumroad.com/help/article/76-license-keys: product_id, license_key, increment_uses_count.

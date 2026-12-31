@@ -35,7 +35,7 @@ async function main() {
   const inp = (k, label, hint, ph) => { f[k] = el('input', { type: 'text', value: S[k] || '', placeholder: ph || '', autocomplete: 'off' }); return field(k, label, f[k], hint); };
   f.occasion = el('select', {}, s.occasions.map((o) => el('option', { value: o, selected: o === (S.occasion || s.occasions[0]) }, o)));
   f.custom_occasion = el('textarea', { rows: 6, value: S.custom_occasion || '', spellcheck: false });
-  const settings = box('Settings', inp('gumroad_url', 'Gumroad product link'), inp('gumroad_product_id', 'Gumroad product ID', 'On the product’s content page in Gumroad, inside the license key block.'), inp('price', 'Price shown', '', '$9.99'), inp('contact_email', 'Contact email shown on the site'),
+  const settings = box('Settings', inp('gumroad_url', 'Gumroad product link'), inp('gumroad_product_id', 'Gumroad product ID', 'On the product’s content page in Gumroad, inside the license key block.'), inp('price', 'Price shown', '', '$9.99'), inp('contact_url', 'Contact page shown on the site', 'For example an Instagram profile. Without a Gumroad link, the buy button opens this.'), inp('contact_email', 'Contact email shown on the site'),
     field('occasion', 'Occasion for new pages', f.occasion), field('custom_occasion', 'Custom occasion (JSON, optional)', f.custom_occasion, 'Only what differs: {"id":"easter","opens":"2027-03-28T00:00","text":{"greeting":"Happy Easter, {name}"}}'),
     btn('Save settings', async () => { if (f.custom_occasion.value !== (S.custom_occasion || '')) await A('settings', { custom_occasion: f.custom_occasion.value }); await A('settings', Object.fromEntries(Object.entries(f).filter(([k]) => k !== 'custom_occasion').map(([k, i]) => [k, i.value]))); await main(); note('Saved.'); }));
 

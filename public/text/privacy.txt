@@ -8,11 +8,11 @@
 <h2>When it is deleted</h2>
 <p>The page and its photos are deleted 30 days after the page opens. Our hosting provider’s automatic database backups can hold the text for up to 30 days more. Photos you uploaded without finishing a page are deleted after about a day. To delete a page earlier, write to us with its link.</p>
 <h2>Payment</h2>
-<p>Gumroad sells the license keys and handles your payment. We never see your card. We send your key to Gumroad to check that it is valid, and we store a scrambled form of it so that it cannot be used twice.</p>
+<p>{{privacyPay}}</p>
 <h2>Counting and safety</h2>
 <p>We count totals, such as how many people saw the front page. These counts are not linked to a person. To stop abuse we keep a scrambled form of your internet address for up to about two hours. Reports are kept for 90 days. We use no advertising, no analytics companies and no tracking cookies. While you are writing, your browser keeps your draft on your own device, and afterwards it keeps your page’s links there.</p>
 <h2>Who helps us run this</h2>
-<p>Cloudflare hosts the site and stores the pages. Like any host, it processes internet addresses to deliver them. Gumroad handles sales.</p>
+<p>Cloudflare hosts the site and stores the pages. Like any host, it processes internet addresses to deliver them. {{privacySale}}</p>
 <h2>Photos of other people</h2>
 <p>Only use photos you have permission to use. If you find yourself on a page and did not agree to it, use <a href="/report">Report a page</a> and we will look at it.</p>
 <h2>Your rights</h2>

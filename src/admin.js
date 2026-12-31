@@ -10,7 +10,7 @@ export async function signedIn(env, req) {
   const c = new RegExp(`(?:^|; )${COOKIE}=(\\d+)\\.([\\w-]+)`).exec(req.headers.get('cookie') || '');
   return !!c && +c[1] > Date.now() && same(c[2], await hmac(env.ADMIN_KEY, 'admin:' + c[1]));
 }
-const PUBLIC = { gumroad_url: /^https:\/\/([\w-]+\.)?gumroad\.com\/\S+$/, gumroad_product_id: /^[\w=+/-]{6,60}$/, contact_email: /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/, price: /^[^<>]{1,12}$/, occasion: /^[\w-]{1,40}$/ };
+const PUBLIC = { gumroad_url: /^https:\/\/([\w-]+\.)?gumroad\.com\/\S+$/, gumroad_product_id: /^[\w=+/-]{6,60}$/, contact_url: /^https:\/\/[^\s<>"]+\.[^\s<>"]+$/, contact_email: /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/, price: /^[^<>]{1,12}$/, occasion: /^[\w-]{1,40}$/ };
 
 export async function adminApi(env, req, url, set, occasions) {
   const at = `${req.method} ${url.pathname.slice(11)}`;

@@ -164,14 +164,26 @@ test('front and legal pages: settings show up, escaped; no buy link until there 
   assert.match(h.text, /data-ev="buy_click" href="https:\/\/example\.gumroad\.com\/l\/test"/);
   assert.ok(!/\{\{/.test(h.text));
   for (const p of ['/privacy', '/terms', '/refunds']) { const r = await call('GET', p); assert.equal(r.s, 200); assert.match(r.text, /mailto:hello@example\.com/); assert.ok(!/\{\{/.test(r.text)); }
-  await call('POST', '/api/admin/settings', { gumroad_url: '', occasion: 'valentines-2027' });
+  await call('POST', '/api/admin/settings', { gumroad_url: '', contact_email: '', occasion: 'valentines-2027' });
   const v = (await call('GET', '/')).text;
   assert.match(v, /On sale soon/); assert.ok(!v.includes('buy_click')); assert.match(v, /shots\/valentines-2027-1/);
   assert.equal((await call('POST', '/api/admin/settings', { gumroad_url: 'javascript:alert(1)' })).s, 400);
-  await call('POST', '/api/admin/settings', { gumroad_url: 'https://example.gumroad.com/l/test', occasion: 'new-year-2027' });
+  await call('POST', '/api/admin/settings', { gumroad_url: 'https://example.gumroad.com/l/test', contact_email: 'hello@example.com', occasion: 'new-year-2027' });
   const before = (await call('GET', '/api/admin/state')).d.events.find((e) => e.name === 'buy_click')?.n || 0;
   await call('POST', '/api/e', { e: 'buy_click' }); await call('POST', '/api/e', { e: 'made_up' });
   await new Promise((r) => setTimeout(r, 200));
   const ev = (await call('GET', '/api/admin/state')).d.events;
   assert.equal(ev.find((e) => e.name === 'buy_click').n, before + 1); assert.ok(!ev.some((e) => e.name === 'made_up'));
+});
+test('selling by hand: the buy button opens the contact page and no page mentions Gumroad', async () => {
+  await call('POST', '/api/admin/settings', { gumroad_url: '', gumroad_product_id: '', contact_url: 'https://www.instagram.com/example.shop/' });
+  try {
+    for (const p of ['/', '/privacy', '/terms', '/refunds', '/create']) { const r = await call('GET', p); assert.equal(r.s, 200); assert.ok(!/gumroad/i.test(r.text), p); assert.ok(!/\{\{/.test(r.text), p); assert.match(r.text, /href="https:\/\/www\.instagram\.com\/example\.shop\/"/, p); }
+    assert.match((await call('GET', '/refunds')).text, /@example\.shop on Instagram/);
+    const k = await call('POST', '/api/start', { key: 'AAAA-BBBB-CCCC' });
+    assert.equal(k.s, 404); assert.match(k.d.error, /code/); assert.ok(!/gumroad/i.test(k.d.error));
+    assert.equal((await call('POST', '/api/admin/settings', { contact_url: 'javascript:alert(1)' })).s, 400);
+    const { codes } = (await call('POST', '/api/admin/codes', { n: 1, note: 'by hand' })).d;
+    assert.equal((await call('POST', '/api/start', { key: codes[0] })).s, 200);
+  } finally { await call('POST', '/api/admin/settings', { gumroad_url: 'https://example.gumroad.com/l/test', gumroad_product_id: 'test-product-id==', contact_url: '' }); }
 });
